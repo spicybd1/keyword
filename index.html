@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0f13">
+    <title>Adult Video SEO Generator + Image Tool | mykamababa.top</title>
+    <style>
+        :root {
+            --bg: #0f0f13;
+            --card: #1a1a24;
+            --border: #2a2a3a;
+            --accent: #ff2d55;
+            --accent2: #ff6b81;
+            --text: #f0f0f5;
+            --muted: #a0a0b0;
+            --success: #30d158;
+            --success-bg: rgba(48, 209, 88, 0.15);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 12px;
+            padding-bottom: 90px;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 12px 0 6px;
+        }
+        header h1 {
+            font-size: 1.35rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        header p { color: var(--muted); font-size: 0.82rem; }
+
+        /* Top navigation tabs */
+        .main-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 6px;
+        }
+        .main-tabs button {
+            flex: 1;
+            padding: 12px 8px;
+            font-size: 0.88rem;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 8px;
+            min-width: 0;
+            font-weight: 600;
+        }
+        .main-tabs button.active {
+            background: linear-gradient(135deg, var(--accent), #e01e45);
+            color: white;
+        }
+
+        .main-panel { display: none; }
+        .main-panel.active { display: block; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: var(--accent2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: #12121a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a0a0b0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+        textarea { min-height: 70px; resize: vertical; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 500px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: -10px;
+            margin-bottom: 14px;
+        }
+
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .quantity-row label { margin: 0; white-space: nowrap; }
+        .quantity-row input {
+            width: 80px;
+            margin: 0;
+            text-align: center;
+            padding: 10px;
+        }
+        .qty-btns {
+            display: flex;
+            gap: 6px;
+        }
+        .qty-btns button {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            background: #2a2a3a;
+            min-width: 40px;
+            flex: none;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        button {
+            background: linear-gradient(135deg, var(--accent), #e01e45);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s, opacity 0.12s;
+            flex: 1;
+            min-width: 120px;
+            touch-action: manipulation;
+        }
+        button:active { transform: scale(0.97); opacity: 0.9; }
+        button.secondary {
+            background: #2a2a3a;
+            color: var(--text);
+        }
+        button.full {
+            width: 100%;
+            flex: none;
+            padding: 16px;
+            font-size: 1.05rem;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .results { display: none; }
+        .results.show { display: block; }
+
+        .stats {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .stats span { color: var(--accent2); font-weight: 700; }
+
+        .sticky-actions {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(15, 15, 19, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 10px 0;
+            margin: -4px 0 12px;
+            border-bottom: 1px solid var(--border);
+            display: none;
+        }
+        .results.show .sticky-actions { display: block; }
+        .sticky-actions .btn-row { gap: 8px; }
+        .sticky-actions button {
+            padding: 11px 12px;
+            font-size: 0.82rem;
+            min-width: 0;
+        }
+
+        .result-item {
+            background: #12121a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .result-item h3 {
+            font-size: 0.8rem;
+            color: var(--accent2);
+            margin-bottom: 8px;
+            padding-right: 70px;
+        }
+        .result-item .content {
+            font-size: 0.92rem;
+            word-break: break-word;
+            white-space: pre-wrap;
+            line-height: 1.45;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 64px;
+            touch-action: manipulation;
+        }
+        .copy-btn:active { transform: scale(0.95); }
+        .copy-btn.copied {
+            background: var(--success);
+            color: #000;
+        }
+
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+        .tag {
+            background: #252535;
+            border: 1px solid #3a3a50;
+            padding: 5px 11px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            color: #ddd;
+        }
+        .tag-text {
+            font-size: 0.82rem;
+            color: #999;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+        .section-tabs button {
+            flex: none;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            background: #2a2a3a;
+            min-width: auto;
+        }
+        .section-tabs button.active {
+            background: linear-gradient(135deg, var(--accent), #e01e45);
+        }
+        .section-panel { display: none; }
+        .section-panel.active { display: block; }
+
+        /* ===== IMAGE TOOL STYLES ===== */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            padding: 28px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            margin-bottom: 16px;
+            background: #12121a;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent);
+            background: rgba(255, 45, 85, 0.06);
+        }
+        .upload-zone .icon { font-size: 2.2rem; margin-bottom: 8px; }
+        .upload-zone p { color: var(--muted); font-size: 0.9rem; }
+        .upload-zone .sub { font-size: 0.78rem; color: #666; margin-top: 4px; }
+        .upload-zone input { display: none; }
+
+        .img-preview-wrap {
+            display: none;
+            margin-bottom: 16px;
+        }
+        .img-preview-wrap.show { display: block; }
+        .img-preview-box {
+            background: #12121a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .img-preview-box img {
+            max-width: 100%;
+            max-height: 280px;
+            display: block;
+            margin: 0 auto;
+        }
+        .img-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            padding: 10px 12px;
+            background: #1a1a24;
+            border-top: 1px solid var(--border);
+        }
+        .img-info strong { color: var(--accent2); }
+
+        .slider-row {
+            margin-bottom: 16px;
+        }
+        .slider-row .label-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .slider-row .label-row span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .slider-row .label-row .val {
+            color: var(--accent2);
+            font-weight: 600;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #2a2a3a;
+            border-radius: 4px;
+            border: none;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+        }
+
+        .meta-section {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 4px;
+        }
+        .meta-section h3 {
+            font-size: 0.95rem;
+            color: var(--accent2);
+            margin-bottom: 12px;
+        }
+
+        .convert-result {
+            display: none;
+            margin-top: 16px;
+        }
+        .convert-result.show { display: block; }
+        .convert-result .result-box {
+            background: #12121a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .convert-result img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .size-compare {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .size-compare div { text-align: center; }
+        .size-compare .old { color: #ff6b6b; }
+        .size-compare .new { color: var(--success); }
+        .size-compare strong { display: block; font-size: 1.05rem; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 999;
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        footer a { color: var(--accent2); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 SEO + Image Tool</h1>
+            <p>mykamababa.top • Mobile Friendly</p>
+        </header>
+
+        <!-- Main Tabs -->
+        <div class="main-tabs">
+            <button class="active" onclick="switchMainTab('seo', this)">📝 SEO Generator</button>
+            <button onclick="switchMainTab('image', this)">🖼️ PNG → WebP</button>
+        </div>
+
+        <!-- ==================== SEO PANEL ==================== -->
+        <div class="main-panel active" id="panel-seo">
+            <div class="card">
+                <h2>📝 ভিডিও ইনফো দাও</h2>
+                
+                <label>Video Title *</label>
+                <input type="text" id="videoTitle" placeholder="উদাহরণ: Beautiful Indian Girl Hot Romance" autocomplete="off">
+                
+                <div class="grid-2">
+                    <div>
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="Desi">Desi / Indian</option>
+                            <option value="Bhabhi">Bhabhi</option>
+                            <option value="College Girl">College Girl</option>
+                            <option value="Aunty">Aunty</option>
+                            <option value="Hot Romance">Hot Romance</option>
+                            <option value="Hardcore">Hardcore</option>
+                            <option value="Lesbian">Lesbian</option>
+                            <option value="Threesome">Threesome</option>
+                            <option value="Blowjob">Blowjob</option>
+                            <option value="Anal">Anal</option>
+                            <option value="MMS">MMS / Leaked</option>
+                            <option value="Web Series">Web Series</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Language</label>
+                        <select id="language">
+                            <option value="Hindi">Hindi</option>
+                            <option value="Bengali">Bengali</option>
+                            <option value="English">English</option>
+                            <option value="Tamil">Tamil</option>
+                            <option value="Telugu">Telugu</option>
+                            <option value="Mixed">Hindi + English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Keywords (কমা দিয়ে)</label>
+                <input type="text" id="keywords" placeholder="hot, sexy, desi, bhabhi, romance" autocomplete="off">
+                <p class="hint">যত বেশি keyword, তত ভালো variation</p>
+
+                <label>Extra Details (ঐচ্ছিক)</label>
+                <textarea id="details" placeholder="full HD, 20 min, village girl..."></textarea>
+
+                <div class="quantity-row">
+                    <label>কতগুলো চাও?</label>
+                    <div class="qty-btns">
+                        <button type="button" class="secondary" onclick="changeQty(-10)">−</button>
+                        <input type="number" id="quantity" value="50" min="10" max="300">
+                        <button type="button" class="secondary" onclick="changeQty(10)">+</button>
+                    </div>
+                </div>
+
+                <button class="full" onclick="generateAll()">🚀 Generate SEO Content</button>
+            </div>
+
+            <div class="results" id="resultsSection">
+                <div class="sticky-actions">
+                    <div class="btn-row">
+                        <button class="secondary" onclick="copyAllTitles()">📋 Titles</button>
+                        <button class="secondary" onclick="copyAllDescriptions()">📋 Desc</button>
+                        <button class="secondary" onclick="copyAllTags()">📋 Tags</button>
+                        <button class="secondary" onclick="downloadAll()">⬇️ TXT</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="stats">
+                        <div>Titles: <span id="titleCount">0</span></div>
+                        <div>Desc: <span id="descCount">0</span></div>
+                        <div>Tags: <span id="tagCount">0</span></div>
+                    </div>
+                    <div class="section-tabs">
+                        <button class="active" onclick="showSection('titles')">🎯 Titles</button>
+                        <button onclick="showSection('desc')">📝 Descriptions</button>
+                        <button onclick="showSection('tags')">🏷️ Tags</button>
+                    </div>
+                </div>
+
+                <div id="panel-titles" class="section-panel active">
+                    <div class="card">
+                        <h2>🎯 SEO Titles</h2>
+                        <button class="secondary full" style="margin-bottom:14px" onclick="copyAllTitles()">📋 সব Title একসাথে কপি করো</button>
+                        <div id="titlesOutput"></div>
+                    </div>
+                </div>
+
+                <div id="panel-desc" class="section-panel">
+                    <div class="card">
+                        <h2>📝 Meta Descriptions</h2>
+                        <button class="secondary full" style="margin-bottom:14px" onclick="copyAllDescriptions()">📋 সব Description একসাথে কপি করো</button>
+                        <div id="descOutput"></div>
+                    </div>
+                </div>
+
+                <div id="panel-tags" class="section-panel">
+                    <div class="card">
+                        <h2>🏷️ Tags / Keywords</h2>
+                        <button class="secondary full" style="margin-bottom:14px" onclick="copyAllTags()">📋 সব Tags একসাথে কপি করো</button>
+                        <div id="tagsOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== IMAGE PANEL ==================== -->
+        <div class="main-panel" id="panel-image">
+            <div class="card">
+                <h2>🖼️ PNG / Image → WebP Converter</h2>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <div class="icon">📁</div>
+                    <p>ছবি সিলেক্ট করো বা এখানে ড্রপ করো</p>
+                    <p class="sub">PNG, JPG, JPEG, WEBP, GIF সাপোর্ট করে</p>
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" onchange="handleFile(event)">
+                </div>
+
+                <div class="img-preview-wrap" id="previewWrap">
+                    <div class="img-preview-box">
+                        <img id="previewImg" alt="Preview">
+                        <div class="img-info">
+                            <div>নাম: <strong id="infoName">—</strong></div>
+                            <div>সাইজ: <strong id="infoSize">—</strong></div>
+                            <div>রেজোলিউশন: <strong id="infoRes">—</strong></div>
+                            <div>টাইপ: <strong id="infoType">—</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Quality -->
+                    <div class="slider-row">
+                        <div class="label-row">
+                            <span>WebP Quality</span>
+                            <span class="val" id="qualityVal">80%</span>
+                        </div>
+                        <input type="range" id="qualitySlider" min="10" max="100" value="80" oninput="updateQualityLabel()">
+                    </div>
+
+                    <!-- Resize -->
+                    <div class="grid-2">
+                        <div>
+                            <label>Max Width (px) — ০ = অরিজিনাল</label>
+                            <input type="number" id="maxWidth" value="0" min="0" placeholder="0 = original">
+                        </div>
+                        <div>
+                            <label>Max Height (px) — ০ = অরিজিনাল</label>
+                            <input type="number" id="maxHeight" value="0" min="0" placeholder="0 = original">
+                        </div>
+                    </div>
+
+                    <!-- Metadata Edit -->
+                    <div class="meta-section">
+                        <h3>✏️ Image Metadata Edit (SEO)</h3>
+                        <p class="hint" style="margin-top:0">এই তথ্য ফাইলের নাম ও SEO-তে ব্যবহার হবে</p>
+
+                        <label>File Name (without extension)</label>
+                        <input type="text" id="metaFilename" placeholder="my-hot-video-thumbnail" autocomplete="off">
+
+                        <label>Title / Image Title</label>
+                        <input type="text" id="metaTitle" placeholder="Beautiful Desi Girl Hot Romance" autocomplete="off">
+
+                        <label>Alt Text (SEO গুরুত্বপূর্ণ)</label>
+                        <input type="text" id="metaAlt" placeholder="hot desi girl full hd video thumbnail" autocomplete="off">
+
+                        <label>Description</label>
+                        <textarea id="metaDesc" placeholder="Watch full hot romance video..."></textarea>
+
+                        <label>Keywords / Tags (কমা দিয়ে)</label>
+                        <input type="text" id="metaKeywords" placeholder="desi, hot, romance, full hd" autocomplete="off">
+                    </div>
+
+                    <button class="full" id="convertBtn" onclick="convertToWebP()">🔄 Convert to WebP & Download</button>
+                </div>
+
+                <!-- Convert Result -->
+                <div class="convert-result" id="convertResult">
+                    <div class="result-box">
+                        <img id="resultImg" alt="Converted WebP">
+                        <div class="size-compare">
+                            <div class="old">আগে<br><strong id="oldSize">—</strong></div>
+                            <div class="new">WebP পরে<br><strong id="newSize">—</strong></div>
+                            <div>বাঁচলো<br><strong id="savedSize" style="color:var(--accent2)">—</strong></div>
+                        </div>
+                        <div class="btn-row">
+                            <button onclick="downloadWebP()">⬇️ Download WebP</button>
+                            <button class="secondary" onclick="copyMetaInfo()">📋 Copy Meta Info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💡 টিপস</h2>
+                <p style="font-size:0.85rem;color:var(--muted);line-height:1.6">
+                    • PNG থেকে WebP করলে সাধারণত <strong style="color:var(--success)">৫০-৮০% সাইজ কমে</strong><br>
+                    • Quality ৭৫-৮৫ রাখলে ভালো ব্যালেন্স পাবে<br>
+                    • Thumbnail-এর জন্য Max Width ৮০০-১২০০ রাখো<br>
+                    • Alt Text ও Filename SEO-তে সাহায্য করে<br>
+                    • সব কাজ ব্রাউজারেই হয় — ছবি সার্ভারে যায় না
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            Made for <a href="https://mykamababa.top/" target="_blank">mykamababa.top</a>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied!</div>
+
+    <script>
+        // ========== GLOBAL STATE ==========
+        let originalFile = null;
+        let originalImage = null;
+        let convertedBlob = null;
+        let convertedUrl = null;
+
+        // ========== TAB SWITCH ==========
+        function switchMainTab(name, btn) {
+            document.querySelectorAll('.main-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.main-tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ========== SEO GENERATOR (same as before) ==========
+        const titlePrefixes = ["Watch","Hot","Full","New","Latest","Exclusive","Viral","Leaked","Uncut","Real","Desi","Indian","Sexy","Beautiful","Horny","Steamy","Intense","Passionate","Wild","Naughty","Bold","Romantic","Hardcore"];
+        const titleMiddles = ["Hot Romance","Sex Video","Fuck Video","Love Making","Night Sex","Bedroom Romance","Hardcore Sex","Passionate Sex","Steamy Scene","Viral MMS","Leaked Video","Full Video","HD Video","Original Video"];
+        const titleSuffixes = ["Full HD","in HD","Free Download","Watch Online","Full Video","Uncut Version","Original","Latest","2025","2026","New","Hot Scene","Complete Video","Long Video","Full Length"];
+        
+        const descTemplates = [
+            "Watch {title} full video in HD. This hot {category} {lang} adult video features intense romance and steamy scenes. Perfect for fans of {keywords}. Available now on mykamababa.top.",
+            "Looking for the best {category} video? Enjoy {title} – a steamy {lang} adult film with beautiful performers and hardcore action. Full HD quality. Stream free.",
+            "{title} is one of the hottest {category} videos right now. Experience passionate {lang} sex scenes, real chemistry and uncut footage. Watch full video online free.",
+            "Get ready for an unforgettable experience with {title}. This {lang} {category} video delivers intense hardcore action and romantic moments. Full length HD available.",
+            "Viral {category} video alert! {title} features stunning performers in a steamy {lang} adult scene. Watch the complete uncut version in high quality.",
+            "Discover {title} – a must-watch {lang} {category} adult video. Hot romance, passionate sex and beautiful chemistry. Stream full HD free on mykamababa.top.",
+            "Full HD {title} is here! Enjoy this exclusive {category} {lang} sex video with intense scenes and real passion. Perfect for late night viewing.",
+            "Don't miss {title}. This popular {lang} {category} video offers high quality adult entertainment with steamy hardcore action. Watch online now.",
+            "{title} brings you the hottest {category} content in {lang}. Full uncut video with beautiful girls and intense sex scenes. Available in HD.",
+            "Experience pure passion with {title}. A top-rated {lang} {category} adult video featuring romantic and hardcore moments. Full video free to watch."
+        ];
+
+        const tagBanks = {
+            common: ["full video","hd","watch online","free","download","uncut","original","new","latest","viral","hot","sexy","desi","indian"],
+            action: ["sex","fuck","romance","hardcore","blowjob","oral","anal","creampie","cumshot","orgasm","moaning","passionate"],
+            girl: ["beautiful girl","hot girl","sexy bhabhi","college girl","aunty","milf","teen","young girl","village girl","housewife"],
+            quality: ["full hd","4k","high quality","clear video","long video","complete","no cut"],
+            site: ["mykamababa","mykamababa.top","desi sex","indian porn","hindi sex"]
+        };
+
+        function randomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        function unique(arr) { return [...new Set(arr)]; }
+        function capitalize(str) { return str.replace(/\b\w/g, c => c.toUpperCase()); }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('quantity');
+            let val = parseInt(input.value) || 50;
+            val = Math.min(300, Math.max(10, val + delta));
+            input.value = val;
+        }
+
+        function showSection(name) {
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.section-tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function generateTitles(baseTitle, category, lang, keywords, count) {
+            const titles = new Set();
+            const kw = keywords.split(',').map(k => k.trim()).filter(Boolean);
+            titles.add(baseTitle);
+            titles.add(capitalize(baseTitle + " Full HD"));
+            titles.add(capitalize(baseTitle + " Watch Online Free"));
+            titles.add(capitalize("Hot " + baseTitle));
+            titles.add(capitalize(baseTitle + " Uncut Video"));
+            while (titles.size < count) {
+                const prefix = randomItem(titlePrefixes);
+                const middle = randomItem(titleMiddles);
+                const suffix = randomItem(titleSuffixes);
+                const kwPart = kw.length ? randomItem(kw) : category;
+                const patterns = [
+                    `${prefix} ${baseTitle} ${suffix}`,
+                    `${baseTitle} ${middle} ${suffix}`,
+                    `${prefix} ${category} ${baseTitle}`,
+                    `${baseTitle} ${lang} ${middle}`,
+                    `New ${baseTitle} ${suffix}`,
+                    `${prefix} ${kwPart} ${baseTitle}`,
+                    `${baseTitle} Full Video HD`,
+                    `Viral ${baseTitle} ${suffix}`,
+                    `${category} ${baseTitle} ${suffix}`,
+                    `Exclusive ${baseTitle} Uncut`
+                ];
+                titles.add(capitalize(randomItem(patterns).replace(/\s+/g, ' ').trim()));
+            }
+            return Array.from(titles).slice(0, count);
+        }
+
+        function generateDescriptions(baseTitle, category, lang, keywords, details, count) {
+            const descs = new Set();
+            const kw = keywords.split(',').map(k => k.trim()).filter(Boolean).join(', ') || category;
+            const extra = details.trim() ? ` ${details.trim()}.` : '';
+            while (descs.size < count) {
+                let desc = randomItem(descTemplates)
+                    .replace(/{title}/g, baseTitle)
+                    .replace(/{category}/g, category)
+                    .replace(/{lang}/g, lang)
+                    .replace(/{keywords}/g, kw) + extra;
+                if (desc.length > 165) desc = desc.substring(0, 157) + '...';
+                descs.add(desc);
+            }
+            return Array.from(descs);
+        }
+
+        function generateTagSets(baseTitle, category, lang, keywords, count) {
+            const sets = [];
+            const userKw = keywords.split(',').map(k => k.trim().toLowerCase()).filter(Boolean);
+            const titleWords = baseTitle.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+            for (let i = 0; i < count; i++) {
+                let tags = [
+                    ...userKw, ...titleWords.slice(0, 4),
+                    category.toLowerCase(), lang.toLowerCase(),
+                    randomItem(tagBanks.common), randomItem(tagBanks.common),
+                    randomItem(tagBanks.action), randomItem(tagBanks.action),
+                    randomItem(tagBanks.girl), randomItem(tagBanks.quality),
+                    randomItem(tagBanks.site),
+                    randomItem(["desi sex video","indian hot video","full hd sex","watch free","viral mms","leaked video","hot romance video"])
+                ];
+                tags = unique(tags.map(t => t.toLowerCase().trim())).filter(Boolean);
+                tags = shuffle(tags).slice(0, 15 + Math.floor(Math.random() * 8));
+                sets.push(tags);
+            }
+            return sets;
+        }
+
+        function generateAll() {
+            const title = document.getElementById('videoTitle').value.trim();
+            if (!title) {
+                showToast('⚠️ Video Title দাও!');
+                document.getElementById('videoTitle').focus();
+                return;
+            }
+            const category = document.getElementById('category').value;
+            const lang = document.getElementById('language').value;
+            const keywords = document.getElementById('keywords').value;
+            const details = document.getElementById('details').value;
+            let qty = parseInt(document.getElementById('quantity').value) || 50;
+            qty = Math.min(Math.max(qty, 10), 300);
+
+            const titles = generateTitles(title, category, lang, keywords, qty);
+            const descs = generateDescriptions(title, category, lang, keywords, details, qty);
+            const tagSets = generateTagSets(title, category, lang, keywords, Math.min(qty, 100));
+
+            renderTitles(titles);
+            renderDescriptions(descs);
+            renderTags(tagSets);
+
+            document.getElementById('titleCount').textContent = titles.length;
+            document.getElementById('descCount').textContent = descs.length;
+            document.getElementById('tagCount').textContent = tagSets.length;
+
+            document.getElementById('resultsSection').classList.add('show');
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.section-tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-titles').classList.add('active');
+            document.querySelector('.section-tabs button').classList.add('active');
+
+            setTimeout(() => {
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+            showToast('✅ ' + qty + ' items generated!');
+        }
+
+        function renderTitles(titles) {
+            document.getElementById('titlesOutput').innerHTML = titles.map((t, i) => `
+                <div class="result-item">
+                    <h3>#${i + 1}</h3>
+                    <div class="content" id="title-${i}">${escapeHtml(t)}</div>
+                    <button class="copy-btn" onclick="copyItem('title-${i}', this)">Copy</button>
+                </div>
+            `).join('');
+        }
+
+        function renderDescriptions(descs) {
+            document.getElementById('descOutput').innerHTML = descs.map((d, i) => `
+                <div class="result-item">
+                    <h3>#${i + 1} <small style="color:#777">(${d.length}c)</small></h3>
+                    <div class="content" id="desc-${i}">${escapeHtml(d)}</div>
+                    <button class="copy-btn" onclick="copyItem('desc-${i}', this)">Copy</button>
+                </div>
+            `).join('');
+        }
+
+        function renderTags(sets) {
+            document.getElementById('tagsOutput').innerHTML = sets.map((tags, i) => `
+                <div class="result-item">
+                    <h3>Set #${i + 1}</h3>
+                    <div class="tags-cloud">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+                    <div class="tag-text" id="tags-${i}">${escapeHtml(tags.join(', '))}</div>
+                    <button class="copy-btn" onclick="copyItem('tags-${i}', this)">Copy</button>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function copyItem(id, btn) {
+            const text = document.getElementById(id).textContent;
+            copyToClipboard(text).then(() => {
+                btn.textContent = '✓';
+                btn.classList.add('copied');
+                showToast('✓ Copied!');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    resolve();
+                } catch (e) { reject(e); }
+                document.body.removeChild(ta);
+            });
+        }
+
+        function copyAllTitles() {
+            const items = [...document.querySelectorAll('#titlesOutput .content')].map(el => el.textContent);
+            if (!items.length) return;
+            copyToClipboard(items.join('\n\n')).then(() => showToast('✓ ' + items.length + ' Titles copied!'));
+        }
+        function copyAllDescriptions() {
+            const items = [...document.querySelectorAll('#descOutput .content')].map(el => el.textContent);
+            if (!items.length) return;
+            copyToClipboard(items.join('\n\n')).then(() => showToast('✓ ' + items.length + ' Descriptions copied!'));
+        }
+        function copyAllTags() {
+            const items = [...document.querySelectorAll('#tagsOutput .tag-text')].map(el => el.textContent);
+            if (!items.length) return;
+            copyToClipboard(items.join('\n\n')).then(() => showToast('✓ ' + items.length + ' Tag sets copied!'));
+        }
+
+        function downloadAll() {
+            const titles = [...document.querySelectorAll('#titlesOutput .content')].map(el => el.textContent);
+            const descs = [...document.querySelectorAll('#descOutput .content')].map(el => el.textContent);
+            const tags = [...document.querySelectorAll('#tagsOutput .tag-text')].map(el => el.textContent);
+            if (!titles.length) return;
+
+            let content = '========== SEO TITLES ==========\n\n';
+            content += titles.map((t, i) => (i + 1) + '. ' + t).join('\n\n');
+            content += '\n\n\n========== META DESCRIPTIONS ==========\n\n';
+            content += descs.map((d, i) => (i + 1) + '. ' + d).join('\n\n');
+            content += '\n\n\n========== TAGS ==========\n\n';
+            content += tags.map((t, i) => 'Set ' + (i + 1) + ':\n' + t).join('\n\n');
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'seo-mykamababa.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('✓ File downloaded!');
+        }
+
+        // ========== IMAGE TOOL ==========
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function updateQualityLabel() {
+            document.getElementById('qualityVal').textContent = document.getElementById('qualitySlider').value + '%';
+        }
+
+        // Drag & drop
+        const zone = document.getElementById('uploadZone');
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                document.getElementById('fileInput').files = e.dataTransfer.files;
+                handleFile({ target: { files: e.dataTransfer.files } });
+            }
+        });
+
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('⚠️ শুধু ইমেজ ফাইল দাও!');
+                return;
+            }
+
+            originalFile = file;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    originalImage = img;
+                    document.getElementById('previewImg').src = ev.target.result;
+                    document.getElementById('infoName').textContent = file.name;
+                    document.getElementById('infoSize').textContent = formatBytes(file.size);
+                    document.getElementById('infoRes').textContent = img.width + ' × ' + img.height;
+                    document.getElementById('infoType').textContent = file.type.split('/')[1].toUpperCase();
+
+                    // Auto-fill metadata from filename
+                    const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+                    document.getElementById('metaFilename').value = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/\s+/g, '-');
+                    document.getElementById('metaTitle').value = baseName;
+                    document.getElementById('metaAlt').value = baseName.toLowerCase();
+                    document.getElementById('metaDesc').value = '';
+                    document.getElementById('metaKeywords').value = '';
+
+                    document.getElementById('previewWrap').classList.add('show');
+                    document.getElementById('convertResult').classList.remove('show');
+                    convertedBlob = null;
+                    if (convertedUrl) {
+                        URL.revokeObjectURL(convertedUrl);
+                        convertedUrl = null;
+                    }
+                    showToast('✓ Image loaded!');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function convertToWebP() {
+            if (!originalImage) {
+                showToast('⚠️ আগে ছবি সিলেক্ট করো!');
+                return;
+            }
+
+            const quality = parseInt(document.getElementById('qualitySlider').value) / 100;
+            let maxW = parseInt(document.getElementById('maxWidth').value) || 0;
+            let maxH = parseInt(document.getElementById('maxHeight').value) || 0;
+
+            let w = originalImage.width;
+            let h = originalImage.height;
+
+            // Resize logic
+            if (maxW > 0 || maxH > 0) {
+                const ratio = w / h;
+                if (maxW > 0 && maxH > 0) {
+                    if (w > maxW || h > maxH) {
+                        if (w / maxW > h / maxH) {
+                            w = maxW;
+                            h = Math.round(maxW / ratio);
+                        } else {
+                            h = maxH;
+                            w = Math.round(maxH * ratio);
+                        }
+                    }
+                } else if (maxW > 0 && w > maxW) {
+                    w = maxW;
+                    h = Math.round(maxW / ratio);
+                } else if (maxH > 0 && h > maxH) {
+                    h = maxH;
+                    w = Math.round(maxH * ratio);
+                }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(originalImage, 0, 0, w, h);
+
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    showToast('⚠️ Conversion failed! Browser may not support WebP.');
+                    return;
+                }
+                convertedBlob = blob;
+                if (convertedUrl) URL.revokeObjectURL(convertedUrl);
+                convertedUrl = URL.createObjectURL(blob);
+
+                document.getElementById('resultImg').src = convertedUrl;
+                document.getElementById('oldSize').textContent = formatBytes(originalFile.size);
+                document.getElementById('newSize').textContent = formatBytes(blob.size);
+                const saved = originalFile.size - blob.size;
+                const pct = ((saved / originalFile.size) * 100).toFixed(0);
+                document.getElementById('savedSize').textContent = formatBytes(saved) + ' (' + pct + '%)';
+
+                document.getElementById('convertResult').classList.add('show');
+                document.getElementById('convertResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('✅ Converted! ' + pct + '% smaller');
+            }, 'image/webp', quality);
+        }
+
+        function downloadWebP() {
+            if (!convertedBlob) {
+                showToast('⚠️ আগে Convert করো!');
+                return;
+            }
+            let name = document.getElementById('metaFilename').value.trim() || 'converted';
+            name = name.replace(/[^a-zA-Z0-9-_]/g, '-').replace(/-+/g, '-');
+            if (!name.toLowerCase().endsWith('.webp')) name += '.webp';
+
+            const a = document.createElement('a');
+            a.href = convertedUrl;
+            a.download = name;
+            a.click();
+            showToast('✓ Downloading: ' + name);
+        }
+
+        function copyMetaInfo() {
+            const filename = document.getElementById('metaFilename').value.trim() || 'image';
+            const title = document.getElementById('metaTitle').value.trim();
+            const alt = document.getElementById('metaAlt').value.trim();
+            const desc = document.getElementById('metaDesc').value.trim();
+            const keywords = document.getElementById('metaKeywords').value.trim();
+
+            let text = `Filename: ${filename}.webp\n`;
+            if (title) text += `Title: ${title}\n`;
+            if (alt) text += `Alt Text: ${alt}\n`;
+            if (desc) text += `Description: ${desc}\n`;
+            if (keywords) text += `Keywords: ${keywords}\n`;
+            text += `\nHTML Example:\n<img src="${filename}.webp" alt="${alt || title}" title="${title}">`;
+
+            copyToClipboard(text).then(() => showToast('✓ Meta info copied!'));
+        }
+    </script>
+</body>
+</html>
